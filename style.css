@@ -1,0 +1,80 @@
+
+html,
+body {
+    padding: 0;
+    margin: 0;
+    height: 100%;
+    width: 100%;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f172a; 
+}
+
+
+calcite-shell {
+    background-color: #0f172a;
+}
+
+
+calcite-navigation {
+    border-bottom: 1px solid #1e293b;
+    --calcite-navigation-background-color: #1e293b;
+    --calcite-navigation-text-color: #f8fafc;
+}
+
+calcite-shell-panel[slot="panel-start"] {
+    --calcite-panel-background-color: #1e293b;
+    --calcite-panel-border-color: #334155;
+    --calcite-ui-text-1: #f8fafc;
+    --calcite-ui-text-2: #94a3b8;
+    --calcite-ui-brand: #38bdf8; 
+}
+
+
+.tab-panel-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: #1e293b;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+
+.stat-card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    border: 1px solid #334155;
+}
+
+/* تحسين حقول الإدخال والـ Select */
+calcite-select, 
+calcite-input {
+    --calcite-ui-border-1: #475569;
+    --calcite-ui-background: #0f172a;
+    --calcite-ui-text-1: #f8fafc;
+    margin-top: 6px;
+    border-radius: 6px;
+}
+
+calcite-label {
+    --calcite-ui-text-1: #cbd5e1;
+    font-weight: 500;
+}
+
+/* زر إرسال البلاغات المطور */
+#startReportingBtn {
+    --calcite-ui-brand: #0ea5e9;
+    --calcite-ui-brand-hover: #0284c7;
+    margin-top: 8px;
+    height: 42px;
+    font-weight: bold;
+}
+
+
+arcgis-map {
+    width: 100%;
+    height: 100%;
+    display: block;
+}

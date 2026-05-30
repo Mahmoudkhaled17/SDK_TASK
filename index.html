@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Egypt Governorates Operations Dashboard</title>
+
+    <script type="module" src="https://js.arcgis.com/5.0/"></script>
+    <link rel="stylesheet" href="https://js.arcgis.com/5.0.0/esri/themes/light/main.css" />
+
+    <script type="module" src="https://js.arcgis.com/calcite-components/3.0.3/calcite.esm.js"></script>
+    <link rel="stylesheet" href="https://js.arcgis.com/calcite-components/3.0.3/calcite.css" />
+
+    <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+    <calcite-shell content-behind>
+        <calcite-navigation slot="header">
+            <calcite-navigation-logo heading-level="1" slot="logo" heading="EG-Operations Room"
+                description="Spatial Governance & Feature Management Suite"></calcite-navigation-logo>
+        </calcite-navigation>
+
+        <calcite-shell-panel slot="panel-start" width-scale="l" layout="vertical">
+            <calcite-tabs layout="vertical">
+                
+                <calcite-tab-nav slot="title">
+                    <calcite-tab-title selected icon-start="graph-bar" title="Overview Analytics"></calcite-tab-title>
+                    <calcite-tab-title icon-start="layers-filter" title="Advanced Filter"></calcite-tab-title>
+                    <calcite-tab-title icon-start="pin-tear" title="Report Incident"></calcite-tab-title>
+                </calcite-tab-nav>
+
+                <calcite-tab selected>
+                    <div class="tab-panel-content">
+                        <h2 style="margin: 0; color: #38bdf8; font-size: 1.4rem;">System Metrics</h2>
+                        <p style="margin: 0 0 10px 0; color: #94a3b8; font-size: 0.85rem;">Real-time GIS database counters feed.</p>
+                        
+                        <div class="stat-card">
+                            <calcite-notice open icon="graph-bar" kind="brand" width="full">
+                                <div slot="title">Global Incidents Saved</div>
+                                <div slot="message" id="totalIssuesCount" style="font-size: 1.8rem; font-weight: bold; margin-top: 5px;">0</div>
+                            </calcite-notice>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <calcite-notice open icon="view-visible" kind="info" width="full">
+                                <div slot="title">Visible Extent Viewport</div>
+                                <div slot="message" id="visibleIssuesCount" style="font-size: 1.8rem; font-weight: bold; margin-top: 5px;">0</div>
+                            </calcite-notice>
+                        </div>
+                    </div>
+                </calcite-tab>
+
+                <calcite-tab>
+                    <div class="tab-panel-content">
+                        <h2 style="margin: 0; color: #38bdf8; font-size: 1.4rem;">Spatial Filters</h2>
+                        <p style="margin: 0 0 10px 0; color: #94a3b8; font-size: 0.85rem;">Isolate operational feature layers interactively.</p>
+                        
+                        <calcite-label>
+                            Select Target Issue Category
+                            <calcite-select id="issueFilter" width="full">
+                                <calcite-option value="All">All Registered Geometries</calcite-option>
+                                <calcite-option value="personal">Personal Operations</calcite-option>
+                                <calcite-option value="dangrous">Critical Dangerous Points</calcite-option>
+                            </calcite-select>
+                        </calcite-label>
+                    </div>
+                </calcite-tab>
+
+                <calcite-tab>
+                    <div class="tab-panel-content">
+                        <h2 style="margin: 0; color: #38bdf8; font-size: 1.4rem;">Telemetry Intake</h2>
+                        <p style="margin: 0 0 10px 0; color: #94a3b8; font-size: 0.85rem;">Inject new geometry records directly into FeatureServer.</p>
+
+                        <calcite-label>
+                            Incident Severity Class
+                            <calcite-select id="incidentType" width="full">
+                                <calcite-option value="personal">Standard / Personal</calcite-option>
+                                <calcite-option value="dangrous">High Risk / Dangerous</calcite-option>
+                            </calcite-select>
+                        </calcite-label>
+
+                        <calcite-label>
+                            Field Operator Assessment Notes
+                            <calcite-input id="incidentDescription" placeholder="Enter incident metadata description..."></calcite-input>
+                        </calcite-label>
+
+                        <calcite-button id="startReportingBtn" width="full" icon-start="pin-tear" alignment="center">
+                            Initialize Reporting Vector
+                        </calcite-button>
+
+                        <calcite-notice open kind="warning" id="statusNotice" style="margin-top: 10px;">
+                            <div slot="message" id="output">
+                                Define attributes criteria above to begin capture sequence.
+                            </div>
+                        </calcite-notice>
+                    </div>
+                </calcite-tab>
+
+            </calcite-tabs>
+        </calcite-shell-panel>
+
+        <arcgis-map id="viewDiv" basemap="dark-gray-vector">
+            <arcgis-zoom slot="top-start"></arcgis-zoom>
+            <arcgis-basemap-toggle slot="bottom-start"></arcgis-basemap-toggle>
+            
+            <arcgis-search slot="top-right" id="searchWidget"></arcgis-search>
+            <arcgis-layer-list slot="top-right"></arcgis-layer-list>
+            <arcgis-legend slot="bottom-right"></arcgis-legend>
+        </arcgis-map>
+
+    </calcite-shell>
+
+    <script type="module" src="./main.js"></script>
+</body>
+
+</html>
